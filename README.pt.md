@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rfq-compare-hero-en-dark.webp">
-  <img src="docs/assets/dsh-rfq-compare-hero-en-light.webp" width="100%" alt="dsh-rfq-compare: cotações em várias moedas normalizadas para centavos inteiros, ordenadas por material pelo menor preço, segundo menor e diferença, com três marcas de anomalia e uma exportação CSV local com sha256">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-hero-en-light.webp" width="100%" alt="dsh-rfq-compare: cotações em várias moedas normalizadas para centavos inteiros, ordenadas por material pelo menor preço, segundo menor e diferença, com três marcas de anomalia e uma exportação CSV local com sha256">
 </picture>
 
 # dsh-rfq-compare
@@ -45,8 +45,8 @@ Um material, três fornecedores, três preços — possivelmente em CNY, USD e E
 - **Não encaixa:** pontuar licitações, qualificar fornecedores, revisar contratos; custo desembarcado com câmbio ao vivo, frete, tarifas ou impostos; gravar em um ERP ou fazer pedidos; deixar um modelo inventar um preço.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rfq-compare-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-rfq-compare-flow-v5-light.svg" width="100%" alt="Cadeia de comparação do dsh-rfq-compare: os canais CSV e JSON entram no rfq_ingest, são normalizados para centavos inteiros, ordenados em uma matriz material × fornecedor, recebem três marcas de anomalia e o rfq_export grava um CSV local com sha256">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-flow-v5-light.svg" width="100%" alt="Cadeia de comparação do dsh-rfq-compare: os canais CSV e JSON entram no rfq_ingest, são normalizados para centavos inteiros, ordenados em uma matriz material × fornecedor, recebem três marcas de anomalia e o rfq_export grava um CSV local com sha256">
 </picture>
 
 <sub>Dois canais de cotações → centavos inteiros → matriz de pontuação por material → CSV local; as anomalias são marcas, não desclassificações, e os arquivos de entrada ficam somente leitura.</sub>
@@ -170,9 +170,9 @@ Reproduza a amostra incluída e compare com o arquivo de referência:
 node samples/quickstart/run.mjs --check
 ```
 
-<img src="docs/assets/quickstart.png" width="100%" alt="Saída real de terminal do comando quickstart do dsh-rfq-compare: 12 cotações, 4 materiais, as três classes de anomalia e a contagem de linhas do CSV exportado">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/quickstart.png" width="100%" alt="Saída real de terminal do comando quickstart do dsh-rfq-compare: 12 cotações, 4 materiais, as três classes de anomalia e a contagem de linhas do CSV exportado">
 
-![Saída real de terminal do comando quickstart do dsh-rfq-compare: 12 cotações, 4 materiais, as três classes de anomalia e a contagem de linhas do CSV exportado](docs/assets/dsh-rfq-compare-demo.gif)
+![Saída real de terminal do comando quickstart do dsh-rfq-compare: 12 cotações, 4 materiais, as três classes de anomalia e a contagem de linhas do CSV exportado](https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-demo.gif)
 
 *A versão animada da mesma execução.*
 

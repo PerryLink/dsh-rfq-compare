@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rfq-compare-hero-en-dark.webp">
-  <img src="docs/assets/dsh-rfq-compare-hero-en-light.webp" width="100%" alt="dsh-rfq-compare hero: mixed-currency quotes normalised to integer cents, ranked per material by lowest, second-lowest and spread, with three advisory flags and a local CSV export carrying a sha256">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-hero-en-light.webp" width="100%" alt="dsh-rfq-compare hero: mixed-currency quotes normalised to integer cents, ranked per material by lowest, second-lowest and spread, with three advisory flags and a local CSV export carrying a sha256">
 </picture>
 
 # dsh-rfq-compare
@@ -45,8 +45,8 @@ One material, three suppliers, three prices — possibly in CNY, USD and EUR, wi
 - **Does not fit:** tender scoring, supplier qualification, contract review; landed cost with live FX, freight, duty or tax; writing back to an ERP or placing orders; letting a model invent a price.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rfq-compare-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-rfq-compare-flow-v5-light.svg" width="100%" alt="dsh-rfq-compare comparison chain: CSV and JSON quote channels meet rfq_ingest, normalise to integer cents, rank into a material by supplier score matrix, carry three advisory anomaly flags, and write a local CSV with sha256 through rfq_export">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-flow-v5-light.svg" width="100%" alt="dsh-rfq-compare comparison chain: CSV and JSON quote channels meet rfq_ingest, normalise to integer cents, rank into a material by supplier score matrix, carry three advisory anomaly flags, and write a local CSV with sha256 through rfq_export">
 </picture>
 
 <sub>Dual quote channels → integer cents → material score matrix → local CSV artifact; anomalies are flags, never auto-rejections, and input files stay read-only.</sub>
@@ -170,9 +170,9 @@ Reproduce the bundled sample and compare with the golden file:
 node samples/quickstart/run.mjs --check
 ```
 
-<img src="docs/assets/quickstart.png" width="100%" alt="Real terminal output of the dsh-rfq-compare quickstart command: 12 quotes, 4 materials, all three anomaly classes and the exported CSV row count">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/quickstart.png" width="100%" alt="Real terminal output of the dsh-rfq-compare quickstart command: 12 quotes, 4 materials, all three anomaly classes and the exported CSV row count">
 
-![Real terminal output of the dsh-rfq-compare quickstart command: 12 quotes, 4 materials, all three anomaly classes and the exported CSV row count](docs/assets/dsh-rfq-compare-demo.gif)
+![Real terminal output of the dsh-rfq-compare quickstart command: 12 quotes, 4 materials, all three anomaly classes and the exported CSV row count](https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-demo.gif)
 
 *The animated version of the same run.*
 

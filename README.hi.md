@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rfq-compare-hero-en-dark.webp">
-  <img src="docs/assets/dsh-rfq-compare-hero-en-light.webp" width="100%" alt="dsh-rfq-compare: मिश्रित मुद्राओं के कोटेशन पूर्णांक सेंट में बदलकर, प्रति सामग्री सबसे कम, दूसरे सबसे कम और अंतर के अनुसार क्रमबद्ध, तीन विसंगति चिह्नों और sha256 वाले स्थानीय CSV निर्यात के साथ">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-hero-en-light.webp" width="100%" alt="dsh-rfq-compare: मिश्रित मुद्राओं के कोटेशन पूर्णांक सेंट में बदलकर, प्रति सामग्री सबसे कम, दूसरे सबसे कम और अंतर के अनुसार क्रमबद्ध, तीन विसंगति चिह्नों और sha256 वाले स्थानीय CSV निर्यात के साथ">
 </picture>
 
 # dsh-rfq-compare
@@ -45,8 +45,8 @@ dsh plugin --profile <profile> add dsh-rfq-compare
 - **किसके लिए नहीं:** निविदा स्कोरिंग, आपूर्तिकर्ता योग्यता, अनुबंध समीक्षा; लाइव विनिमय दर, भाड़ा, सीमा शुल्क या कर सहित लैंडेड कॉस्ट; ERP में वापस लिखना या ऑर्डर देना; मॉडल से कोई मनगढ़ंत कीमत “अनुमान” करवाना।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-rfq-compare-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-rfq-compare-flow-v5-light.svg" width="100%" alt="dsh-rfq-compare तुलना श्रृंखला: CSV और JSON कोटेशन चैनल rfq_ingest में आते हैं, पूर्णांक सेंट में सामान्य होते हैं, सामग्री × आपूर्तिकर्ता स्कोर मैट्रिक्स में क्रमबद्ध होते हैं, तीन सलाहकारी विसंगति चिह्न लेते हैं, और rfq_export sha256 वाली स्थानीय CSV लिखता है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-flow-v5-light.svg" width="100%" alt="dsh-rfq-compare तुलना श्रृंखला: CSV और JSON कोटेशन चैनल rfq_ingest में आते हैं, पूर्णांक सेंट में सामान्य होते हैं, सामग्री × आपूर्तिकर्ता स्कोर मैट्रिक्स में क्रमबद्ध होते हैं, तीन सलाहकारी विसंगति चिह्न लेते हैं, और rfq_export sha256 वाली स्थानीय CSV लिखता है">
 </picture>
 
 <sub>दो कोटेशन चैनल → पूर्णांक सेंट → सामग्री स्कोर मैट्रिक्स → स्थानीय CSV; विसंगतियाँ केवल चिह्न हैं, स्वतः बाहर नहीं, और इनपुट फ़ाइलें केवल-पढ़ने योग्य रहती हैं।</sub>
@@ -170,9 +170,9 @@ DEMO-SUP-B,MAT-1001,100,17200,USD,21,2026-12-15,"USD quote, locked Q4"
 node samples/quickstart/run.mjs --check
 ```
 
-<img src="docs/assets/quickstart.png" width="100%" alt="dsh-rfq-compare क्विकस्टार्ट कमांड का वास्तविक टर्मिनल आउटपुट: 12 कोटेशन, 4 सामग्री, तीनों विसंगति श्रेणियाँ और निर्यात CSV की पंक्ति संख्या">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/quickstart.png" width="100%" alt="dsh-rfq-compare क्विकस्टार्ट कमांड का वास्तविक टर्मिनल आउटपुट: 12 कोटेशन, 4 सामग्री, तीनों विसंगति श्रेणियाँ और निर्यात CSV की पंक्ति संख्या">
 
-![dsh-rfq-compare क्विकस्टार्ट कमांड का वास्तविक टर्मिनल आउटपुट: 12 कोटेशन, 4 सामग्री, तीनों विसंगति श्रेणियाँ और निर्यात CSV की पंक्ति संख्या](docs/assets/dsh-rfq-compare-demo.gif)
+![dsh-rfq-compare क्विकस्टार्ट कमांड का वास्तविक टर्मिनल आउटपुट: 12 कोटेशन, 4 सामग्री, तीनों विसंगति श्रेणियाँ और निर्यात CSV की पंक्ति संख्या](https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-demo.gif)
 
 *उसी असली रन का एनिमेटेड संस्करण।*
 
