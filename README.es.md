@@ -11,7 +11,7 @@
 
 Un plugin de comparación de RFQ para DeepSeek Harness: los importes van en céntimos enteros, el tipo de cambio es un marcador de posición documentado, las anomalías son marcas y no una descalificación automática, y el resultado es un CSV que un comprador puede revisar — sin red, sin llamada al modelo, sin subir nada.
 
-Última verificación: DeepSeek Harness `dsh-v0.2.3-alpha.4` (2026-12-05).
+Última verificación: DeepSeek Harness `dsh-v0.3.0-alpha.1` (2026-12-12).
 
 [Instalar](#instalación-en-tres-pasos) · [Configuración](#configuración) · [FAQ](#faq) · [简体中文](README.md) · [English](README.en.md) · [Español](README.es.md) · [Português](README.pt.md) · [हिन्दी](README.hi.md)
 
