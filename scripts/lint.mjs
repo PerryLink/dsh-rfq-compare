@@ -38,7 +38,7 @@ for (const entry of ['samples', 'docs/assets', 'TROUBLESHOOTING.md']) {
 }
 
 const readmeZh = read('README.md')
-const readme = read('README.en.md')
+const readme = read('README-en.md')
 const troubleshooting = read('TROUBLESHOOTING.md')
 for (const [label, text, patterns] of [
   [
