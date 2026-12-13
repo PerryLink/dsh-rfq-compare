@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.9] - 2026-12-13
+
+### Changed
+
+- Docs: the five-language README hero is now a **real tool-result-card screenshot** instead of an illustrative banner — `docs/assets/dsh-rfq-compare-tool-card-2026-12-13.png`, captured with Playwright from the live DeepSeek Harness `dsh-v0.3.0-rc.1` Web UI rendering a fixture session whose tool results are this plugin's genuine `rfq_ingest` / `rfq_compare` / `rfq_export` output on `samples/quickstart/input` (12 quotes ingested; 4 materials / 12 quotes / 3 suppliers with below-cost 2 / over-budget 2 / expired 2; 4-row CSV exported). `capture.json` (new) and `screenshots.json` record the capture as `real: true` together with the session fixture, generation command, selectors, assertions and sha256. README version lines synced to 0.2.9. Generated banner/flow/demo images stay in docs/assets. No code/API change.
+
 ## [0.2.8] - 2026-12-13
 
 ### Changed

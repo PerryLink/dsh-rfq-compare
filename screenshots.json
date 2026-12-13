@@ -20,5 +20,35 @@
     "caption": "Illustrative mockup: Pipeline diagram: local quotes CSV to integer cents, per-material comparison and a local CSV export; schematic, not test evidence.",
     "image_sha256": "fc886c72788aed20066c8bcf66d034a1347dafa55c9fc7a1899f1127fa0b6362",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-rfq-compare-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-rfq-compare real tool-result card: the rfq_compare call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real RFQ comparison result (4 materials / 12 quotes / 3 suppliers; below-cost 2, over-budget 2, expired 2; the same turn also ingests 12 quotes and exports a 4-row CSV)",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the rfq_compare tool result from a fixture session built with the plugin's real outputs — ingest stores 12 quotes, the per-material comparison reports 4 materials / 12 quotes / 3 suppliers with below-cost 2 / over-budget 2 / expired 2, and the export writes a 4-row CSV. Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T13:21:36.490Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-s/toolview-rfq-compare-20261213/session.v4.jsonl",
+    "session_id": "toolview-rfq-compare-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-s/scripts/capture-real.mjs <token-url-file> toolview-rfq-compare-20261213 rfq_compare docs/assets/dsh-rfq-compare-tool-card-2026-12-13.png capture-facts.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"rfq_compare\"]",
+      "card_state_ok": "[data-tool=\"rfq_compare\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"rfq_compare\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares 3 real tool calls (rfq_ingest -> rfq_compare -> rfq_export); the capture expands the single [data-tool=\"rfq_compare\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"rfq_compare\" and the real compare input (as_of 2026-11-02, 4 cost_lines, 4 budgets)",
+      "output section is the tool's real render() text: \"RFQ compare: 4 material(s), 12 quote(s); anomalies below-cost 2 / over-budget 2 / expired 2\"",
+      "the same fixture session contains the real outputs \"RFQ ingest: 12 added, 0 updated, 12 quote(s)\" and \"CSV 4 material(s) -> .../rfq-compare.csv\"",
+      "zero page errors; viewport 1440x900; PNG <= 400 KB"
+    ],
+    "image_sha256": "08913ae321f53621bbeaba59916d656f9aebbf828f291738b8fb27185f58e8df",
+    "image_bytes": 106001
   }
 ]

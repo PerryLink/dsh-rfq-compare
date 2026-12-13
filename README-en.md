@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-hero-en-light.webp" width="100%" alt="dsh-rfq-compare hero: mixed-currency quotes normalised to integer cents, ranked per material by lowest, second-lowest and spread, with three advisory flags and a local CSV export carrying a sha256">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-tool-card-2026-12-13.png" width="100%" alt="dsh-rfq-compare real tool-result card: the rfq_compare call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real RFQ comparison result (4 materials / 12 quotes / 3 suppliers; below-cost 2, over-budget 2, expired 2; the same turn also ingests 12 quotes and exports a 4-row CSV)">
+
+<sub>Real screenshot (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): the Web UI rendering of the <code>rfq_compare</code> tool result — the same turn runs three real calls in order: ingest (12 quotes stored), compare (input as_of 2026-11-02, 4 cost lines and 4 budgets; output 4 materials / 12 quotes / 3 suppliers, below-cost 2, over-budget 2, expired 2) and export (a 4-row CSV); the expanded card shows the compare input and output. The session is a fixture built from the real tool outputs and loaded by the host, not a mockup.</sub>
 
 # dsh-rfq-compare
 
@@ -322,7 +321,9 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Current version `0.2.7` · 37 tests (`node --test test/*.test.mjs`). The release gate is `pnpm gate`: metadata and README checks first (`scripts/lint.mjs`), then acceptance (`scripts/acceptance.mjs`), then every `ACCEPTANCE.csv` row must have `pass=true`.
+Current version `0.2.9` · 37 tests (`node --test test/*.test.mjs`). The release gate is `pnpm gate`: metadata and README checks first (`scripts/lint.mjs`), then acceptance (`scripts/acceptance.mjs`), then every `ACCEPTANCE.csv` row must have `pass=true`.
+
+The README hero is now a **real tool-result-card screenshot**, `docs/assets/dsh-rfq-compare-tool-card-2026-12-13.png`: the tool's genuine output on the shipped `samples/quickstart` sample was turned by `make-session.mjs` into a host-validated v4 session fixture, rendered by the DSH v0.3.0-rc.1 Web UI in an isolated `DSH_HOME`, and captured with Playwright (2026-12-13; capture pipeline: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). The generated older hero, flow and demo images stay in `docs/assets/` for external links.
 
 The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow hero + hand-written SVG): it writes `dsh-rfq-compare-hero-{zh,en}-{light,dark}.webp` and `dsh-rfq-compare-flow-v5-{light,dark}.svg`, and is safe to re-run; this repo has no benchmark data, so no measured-data bar chart is produced.
 

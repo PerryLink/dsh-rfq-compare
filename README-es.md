@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-hero-en-light.webp" width="100%" alt="dsh-rfq-compare: cotizaciones en varias monedas normalizadas a céntimos enteros, ordenadas por material según precio mínimo, segundo mínimo y diferencia, con tres marcas de anomalía y una exportación CSV local con sha256">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-tool-card-2026-12-13.png" width="100%" alt="Tarjeta real del resultado de dsh-rfq-compare: la llamada rfq_compare expandida en la interfaz web de DeepSeek Harness, con sus argumentos de entrada y el resultado de comparación de cotizaciones (4 materiales / 12 cotizaciones / 3 proveedores; 2 bajo coste, 2 sobre presupuesto, 2 caducadas; el mismo turno ingiere 12 cotizaciones y exporta un CSV de 4 filas)">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representación de la interfaz web del resultado de <code>rfq_compare</code> — el mismo turno ejecuta tres llamadas reales en orden: ingest (12 cotizaciones almacenadas), compare (entrada as_of 2026-11-02, 4 líneas de coste y 4 presupuestos; salida 4 materiales / 12 cotizaciones / 3 proveedores, 2 bajo coste, 2 sobre presupuesto, 2 caducadas) y export (un CSV de 4 filas); la tarjeta desplegada muestra la entrada y la salida de compare. La sesión es un fixture construido a partir de las salidas reales de la herramienta y cargado por el host, no un mockup.</sub>
 
 # dsh-rfq-compare
 
@@ -322,7 +321,9 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Versión actual `0.2.1` · 37 pruebas (`node --test test/*.test.mjs`). La puerta de release es `pnpm gate`: primero metadatos y comprobaciones de README (`scripts/lint.mjs`), después aceptación (`scripts/acceptance.mjs`) y por último cada fila de `ACCEPTANCE.csv` debe tener `pass=true`.
+Versión actual `0.2.9` · 37 pruebas (`node --test test/*.test.mjs`). La puerta de release es `pnpm gate`: primero metadatos y comprobaciones de README (`scripts/lint.mjs`), después aceptación (`scripts/acceptance.mjs`) y por último cada fila de `ACCEPTANCE.csv` debe tener `pass=true`.
+
+El hero del README es ahora una **captura real de la tarjeta de resultado de la herramienta**, `docs/assets/dsh-rfq-compare-tool-card-2026-12-13.png`: la salida real de la herramienta sobre la muestra incluida en `samples/quickstart` se convirtió con `make-session.mjs` en una sesión fixture v4 validada por el host, la renderizó la interfaz web de DSH v0.3.0-rc.1 en un `DSH_HOME` aislado y se capturó con Playwright (2026-12-13; tubería de captura: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)). Los banners hero antiguos generados, el diagrama de flujo y las imágenes de demostración permanecen en `docs/assets/` para enlaces externos.
 
 Las imágenes del README se generan de forma programática con [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (hero con Pillow + SVG escrito a mano): escribe `dsh-rfq-compare-hero-{zh,en}-{light,dark}.webp` y `dsh-rfq-compare-flow-v5-{light,dark}.svg`, y se puede volver a ejecutar; este repo no tiene datos de benchmark, así que no se produce el gráfico de datos medidos.
 

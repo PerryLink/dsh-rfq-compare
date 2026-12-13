@@ -1,0 +1,59 @@
+{
+  "schema": "dsh-capture/v1",
+  "repository": "dsh-rfq-compare",
+  "storyboard": [
+    "$ node samples/quickstart/run.mjs",
+    "$ pnpm run check"
+  ],
+  "commands": [
+    "node samples/quickstart/run.mjs",
+    "pnpm run check"
+  ],
+  "renderer": "scripts/gen-readme-assets.py",
+  "size": {
+    "hero": "1280x720",
+    "gif": "960x540",
+    "gifSeconds": 4
+  },
+  "illustrative": true,
+  "illustrativeNote": "Images under docs/assets labelled illustrative are mockups rendered from real command output. The hero image is now a REAL tool-result-card screenshot captured by the toolview pipeline (00-live/fleet-2026-12-13/assets/toolview-capture/README.md): a fixture session built from the tool's real output, rendered by the live DSH v0.3.0-rc.1 Web UI and captured with Playwright.",
+  "realCaptures": [
+    {
+      "path": "docs/assets/dsh-rfq-compare-tool-card-2026-12-13.png",
+      "kind": "tool-result-card",
+      "real": true,
+      "illustrative": false,
+      "dsh_version": "dsh-v0.3.0-rc.1",
+      "captured_at": "2026-12-13T13:21:36.490Z",
+      "viewport": "1440x900",
+      "browser": "Chromium headless 149.0.7827.55 via Playwright 1.61.1 (--no-sandbox)",
+      "session_id": "toolview-rfq-compare-20261213",
+      "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-s/toolview-rfq-compare-20261213/session.v4.jsonl",
+      "tool": "rfq_compare",
+      "spec_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-s/spec-dsh-rfq-compare.json",
+      "session_builder": "make-session.mjs (validate via shipped v4 reader restoreReleasedV4Artifact, then write session.v4.jsonl under an isolated DSH_HOME)",
+      "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-s/scripts/capture-real.mjs <token-url-file> toolview-rfq-compare-20261213 rfq_compare docs/assets/dsh-rfq-compare-tool-card-2026-12-13.png capture-facts.json",
+      "pipeline_doc": "00-live/fleet-2026-12-13/assets/toolview-capture/README.md",
+      "selectors": {
+        "tool_card": "[data-tool=\"rfq_compare\"]",
+        "card_state_ok": "[data-tool=\"rfq_compare\"][data-state=\"ok\"]",
+        "expand_turn_process": "button[data-turn-process]",
+        "expand_tool_group": "button[data-process-activity=\"tools\"]",
+        "expand_card": "[data-tool=\"rfq_compare\"] [data-disclosure-row]"
+      },
+      "assertions": [
+        "the fixture session declares 3 real tool calls (rfq_ingest -> rfq_compare -> rfq_export); the capture expands the single [data-tool=\"rfq_compare\"] card",
+        "card data-state == \"ok\" (data-variant \"others\")",
+        "card innerText contains \"rfq_compare\" and the real compare input (as_of 2026-11-02, 4 cost_lines, 4 budgets)",
+        "output section is the tool's real render() text: \"RFQ compare: 4 material(s), 12 quote(s); anomalies below-cost 2 / over-budget 2 / expired 2\"",
+        "the same fixture session contains the real outputs \"RFQ ingest: 12 added, 0 updated, 12 quote(s)\" and \"CSV 4 material(s) -> .../rfq-compare.csv\"",
+        "zero page errors; viewport 1440x900; PNG <= 400 KB"
+      ],
+      "image_sha256": "08913ae321f53621bbeaba59916d656f9aebbf828f291738b8fb27185f58e8df",
+      "image_bytes": 106001,
+      "alt": "dsh-rfq-compare real tool-result card: the rfq_compare call expanded in the DeepSeek Harness Web UI, showing its input arguments and the tool's real RFQ comparison result (4 materials / 12 quotes / 3 suppliers; below-cost 2, over-budget 2, expired 2; the same turn also ingests 12 quotes and exports a 4-row CSV)",
+      "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the rfq_compare tool result from a fixture session built with the plugin's real outputs — ingest stores 12 quotes, the per-material comparison reports 4 materials / 12 quotes / 3 suppliers with below-cost 2 / over-budget 2 / expired 2, and the export writes a 4-row CSV. Not a mockup."
+    }
+  ],
+  "heroRealCapture": "docs/assets/dsh-rfq-compare-tool-card-2026-12-13.png"
+}

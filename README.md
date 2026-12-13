@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-hero-zh-light.webp" width="100%" alt="dsh-rfq-compare 配图：混合币种报价折算为整数分后，按物料排出最低价、次低价与价差，三类异常只做标记，最后导出带 sha256 的本地 CSV">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-tool-card-2026-12-13.png" width="100%" alt="dsh-rfq-compare 真实工具结果卡片：DeepSeek Harness Web UI 中 rfq_compare 工具调用展开后的输入参数与工具真实返回的询价比价结果（4 种物料 / 12 条报价 / 3 家供应商；低于成本 2 条、超预算 2 条、已过期 2 条；同一轮还有 12 条报价入库与 4 行 CSV 导出）">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>rfq_compare</code> 工具结果的真实渲染——同一轮里三个真实调用依次是 ingest（12 条报价入库）、compare（输入 as_of 2026-11-02、4 条成本线与 4 条预算；输出 4 种物料 / 12 条报价 / 3 家供应商，低于成本 2 条、超预算 2 条、已过期 2 条）与 export（4 行 CSV 导出）；展开的卡片显示 compare 的真实输入与输出。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-rfq-compare
 
@@ -320,7 +319,9 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-当前版本 `0.2.7` · 37 项测试（`node --test test/*.test.mjs`）。发布门是 `pnpm gate`：先跑元数据与 README 检查（`scripts/lint.mjs`），再跑验收（`scripts/acceptance.mjs`），最后核对 `ACCEPTANCE.csv` 每一行 `pass=true`。
+当前版本 `0.2.9` · 37 项测试（`node --test test/*.test.mjs`）。发布门是 `pnpm gate`：先跑元数据与 README 检查（`scripts/lint.mjs`），再跑验收（`scripts/acceptance.mjs`），最后核对 `ACCEPTANCE.csv` 每一行 `pass=true`。
+
+README 的 hero 已换成**真实工具结果截图** `docs/assets/dsh-rfq-compare-tool-card-2026-12-13.png`：工具在 `samples/quickstart` 自带样例上的真实输出经 `make-session.mjs` 构造成宿主校验通过的 v4 会话 fixture，再由隔离 `DSH_HOME` 中的 DSH v0.3.0-rc.1 Web UI 渲染并用 Playwright 截图（2026-12-13；采集管线见 [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md)）。程序生成的旧 hero、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Pillow hero + 手写 SVG）：产出 `dsh-rfq-compare-hero-{zh,en}-{light,dark}.webp` 与 `dsh-rfq-compare-flow-v5-{light,dark}.svg`，可重复执行；本仓没有 benchmark 数据，因此不生成实测条形图。
 

@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-hero-en-light.webp" width="100%" alt="dsh-rfq-compare: मिश्रित मुद्राओं के कोटेशन पूर्णांक सेंट में बदलकर, प्रति सामग्री सबसे कम, दूसरे सबसे कम और अंतर के अनुसार क्रमबद्ध, तीन विसंगति चिह्नों और sha256 वाले स्थानीय CSV निर्यात के साथ">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-tool-card-2026-12-13.png" width="100%" alt="dsh-rfq-compare का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में rfq_compare कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और कोटेशन तुलना परिणाम (4 सामग्री / 12 कोटेशन / 3 आपूर्तिकर्ता; लागत से नीचे 2, बजट से ऊपर 2, समाप्त 2; उसी टर्न में 12 कोटेशन इनजेस्ट और 4-पंक्ति CSV निर्यात)">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>rfq_compare</code> टूल-परिणाम का Web UI रेंडर — उसी टर्न में तीन वास्तविक कॉल क्रम से: ingest (12 कोटेशन संग्रहीत), compare (इनपुट as_of 2026-11-02, 4 लागत-पंक्तियाँ और 4 बजट; आउटपुट 4 सामग्री / 12 कोटेशन / 3 आपूर्तिकर्ता, लागत से नीचे 2, बजट से ऊपर 2, समाप्त 2) और export (4-पंक्ति CSV); खुला कार्ड compare का इनपुट और आउटपुट दिखाता है। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-rfq-compare
 
@@ -320,7 +319,9 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-वर्तमान संस्करण `0.2.1` · 37 परीक्षण (`node --test test/*.test.mjs`)। रिलीज़ गेट `pnpm gate` है: पहले मेटाडेटा और README जाँच (`scripts/lint.mjs`), फिर स्वीकृति (`scripts/acceptance.mjs`), और अंत में `ACCEPTANCE.csv` की हर पंक्ति में `pass=true` होना चाहिए।
+वर्तमान संस्करण `0.2.9` · 37 परीक्षण (`node --test test/*.test.mjs`)। रिलीज़ गेट `pnpm gate` है: पहले मेटाडेटा और README जाँच (`scripts/lint.mjs`), फिर स्वीकृति (`scripts/acceptance.mjs`), और अंत में `ACCEPTANCE.csv` की हर पंक्ति में `pass=true` होना चाहिए।
+
+README का hero अब **वास्तविक टूल-परिणाम स्क्रीनशॉट** है, `docs/assets/dsh-rfq-compare-tool-card-2026-12-13.png`: शामिल `samples/quickstart` नमूने पर टूल का वास्तविक आउटपुट `make-session.mjs` से होस्ट द्वारा सत्यापित v4 सत्र fixture बनाया गया, अलग `DSH_HOME` में DSH v0.3.0-rc.1 Web UI ने उसे रेंडर किया और Playwright से स्क्रीनशॉट लिया गया (2026-12-13; कैप्चर पाइपलाइन: [`00-live/fleet-2026-12-13/assets/toolview-capture/README.md`](https://github.com/PerryLink/deepseek-community-hub/blob/main/00-live/fleet-2026-12-13/assets/toolview-capture/README.md))। पुराने प्रोग्रामेटिक hero, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 README की तस्वीरें [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow हीरो + हस्तलिखित SVG) से प्रोग्रामेटिक रूप से बनती हैं: `dsh-rfq-compare-hero-{zh,en}-{light,dark}.webp` और `dsh-rfq-compare-flow-v5-{light,dark}.svg` लिखता है और दोबारा चलाया जा सकता है; इस रेपो में benchmark डेटा नहीं है, इसलिए मापे गए डेटा का चार्ट नहीं बनता।
 
