@@ -170,9 +170,11 @@ Reproduce the bundled sample and compare with the golden file:
 node samples/quickstart/run.mjs --check
 ```
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/quickstart.png" width="100%" alt="Real terminal output of the dsh-rfq-compare quickstart command: 12 quotes, 4 materials, all three anomaly classes and the exported CSV row count">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/quickstart.png" width="100%" alt="illustrative terminal-output render of the dsh-rfq-compare quickstart command: 12 quotes, 4 materials, all three anomaly classes and the exported CSV row count">
 
-![Real terminal output of the dsh-rfq-compare quickstart command: 12 quotes, 4 materials, all three anomaly classes and the exported CSV row count](https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-demo.gif)
+![illustrative terminal-output render of the dsh-rfq-compare quickstart command: 12 quotes, 4 materials, all three anomaly classes and the exported CSV row count](https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-demo.gif)
+
+*Illustrative mockup — frames rendered from the real command output; not a screenshot.*
 
 *The animated version of the same run.*
 
@@ -320,7 +322,7 @@ node --test test/*.test.mjs
 node scripts/gate.mjs
 ```
 
-Current version `0.2.6` · 37 tests (`node --test test/*.test.mjs`). The release gate is `pnpm gate`: metadata and README checks first (`scripts/lint.mjs`), then acceptance (`scripts/acceptance.mjs`), then every `ACCEPTANCE.csv` row must have `pass=true`.
+Current version `0.2.7` · 37 tests (`node --test test/*.test.mjs`). The release gate is `pnpm gate`: metadata and README checks first (`scripts/lint.mjs`), then acceptance (`scripts/acceptance.mjs`), then every `ACCEPTANCE.csv` row must have `pass=true`.
 
 The README images are generated programmatically by [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Pillow hero + hand-written SVG): it writes `dsh-rfq-compare-hero-{zh,en}-{light,dark}.webp` and `dsh-rfq-compare-flow-v5-{light,dark}.svg`, and is safe to re-run; this repo has no benchmark data, so no measured-data bar chart is produced.
 

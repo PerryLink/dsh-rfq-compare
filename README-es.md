@@ -174,6 +174,8 @@ node samples/quickstart/run.mjs --check
 
 ![Salida real de terminal del comando quickstart de dsh-rfq-compare: 12 cotizaciones, 4 materiales, las tres clases de anomalía y el recuento de filas del CSV exportado](https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-demo.gif)
 
+*Mockup ilustrativo: fotogramas renderizados a partir de la salida real del comando; no es una captura de pantalla.*
+
 *La versión animada de la misma ejecución.*
 
 La muestra es sintética: 3 proveedores × 4 materiales = 12 cotizaciones (`DEMO-SUP-*` / `MAT-100*`), con CNY/USD/EUR mezclados a propósito, una línea por debajo del coste, dos materiales por encima del presupuesto y dos cotizaciones caducadas, de modo que se ejercitan las tres clases de anomalía. `samples/quickstart/expected/result.json` es la salida real de `node samples/quickstart/run.mjs --json`, no está escrito a mano; la captura es la salida real del comando anterior.

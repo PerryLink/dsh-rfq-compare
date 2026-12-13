@@ -174,6 +174,8 @@ node samples/quickstart/run.mjs --check
 
 ![Saída real de terminal do comando quickstart do dsh-rfq-compare: 12 cotações, 4 materiais, as três classes de anomalia e a contagem de linhas do CSV exportado](https://raw.githubusercontent.com/PerryLink/dsh-rfq-compare/main/docs/assets/dsh-rfq-compare-demo.gif)
 
+*Mockup ilustrativo: quadros renderizados a partir da saída real do comando; não é uma captura de tela.*
+
 *A versão animada da mesma execução.*
 
 A amostra é sintética: 3 fornecedores × 4 materiais = 12 cotações (`DEMO-SUP-*` / `MAT-100*`), com CNY/USD/EUR misturados de propósito, uma linha abaixo do custo, dois materiais acima do orçamento e duas cotações vencidas, de modo que as três classes de anomalia são exercitadas. `samples/quickstart/expected/result.json` é a saída real de `node samples/quickstart/run.mjs --json`, não escrita à mão; a captura é a saída real do comando acima.
