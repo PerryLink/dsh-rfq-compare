@@ -15,7 +15,7 @@ DeepSeek Harness के लिए RFQ तुलना प्लगइन: रा
 [स्थापना](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [सामान्य प्रश्न](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#संगतता)
 [![npm](https://img.shields.io/npm/v/dsh-rfq-compare?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-rfq-compare)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-rfq-compare/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-rfq-compare/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#संगतता)
@@ -284,7 +284,7 @@ CNY में सामान्यीकृत इकाई मूल्य क
 - कोई इकाई रूपांतरण नहीं (पीस/केस/किग्रा); एक सामग्री के सभी कोटेशन एक ही माप इकाई में होने चाहिए।
 - लागत रेखाएँ और बजट कॉलर से ही आने चाहिए; कुछ भी अनुमान या अटकल नहीं।
 - कोटेशन केवल मेमोरी में रहते हैं; रीस्टार्ट के बाद `rfq_ingest` फिर चलाएँ।
-- आउटपुट CSV RFC 4180 उद्धरण करता है; Excel फ़ॉर्मूला-प्रीफ़िक्स सफ़ाई नहीं। अविश्वसनीय CSV को सीधे Excel में न खोलें।
+- निर्यातित CSV RFC 4180 उद्धरण करता है और Excel सूत्र उपसर्गों को प्रारंभिक `'` से न्यूट्रल करता है (सादे अंक वैसे ही रहते हैं)।
 - केवल स्थानीय फ़ाइलें; कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, कोई अपलोड नहीं।
 - केवल सार्वजनिक/सिंथेटिक सैंपल; alpha/partial, not counted, GA नहीं।
 
@@ -292,7 +292,7 @@ CNY में सामान्यीकृत इकाई मूल्य क
 
 | सतह | स्थिति |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | प्लेटफ़ॉर्म | सभी; केवल स्थानीय फ़ाइलें |
 | डेटा | कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, कोई अपलोड नहीं |

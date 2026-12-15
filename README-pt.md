@@ -15,7 +15,7 @@ Um plugin de comparação de RFQ para o DeepSeek Harness: os valores ficam em ce
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-3366CC?style=flat-square&labelColor=2B3245)](LICENSE)
-[![DSH](https://img.shields.io/badge/DSH-%E2%89%A50.2.1%20%3C0.4.0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
+[![DSH](https://img.shields.io/badge/DSH-%3E%3D0.2.1--rc.3%20%3C0.4.0%20%7C%7C%20%3E%3D0.2.3--0%20%3C0.3.0--0-4B67B4?style=flat-square&labelColor=2B3245)](#compatibilidade)
 [![npm](https://img.shields.io/npm/v/dsh-rfq-compare?style=flat-square&labelColor=2B3245&color=CB3837)](https://www.npmjs.com/package/dsh-rfq-compare)
 [![CI](https://img.shields.io/github/actions/workflow/status/PerryLink/dsh-rfq-compare/ci.yml?branch=main&label=CI&style=flat-square&labelColor=2B3245)](https://github.com/PerryLink/dsh-rfq-compare/actions/workflows/ci.yml)
 [![Node](https://img.shields.io/badge/node-%3E%3D24.9.0%20%3C25-339933?style=flat-square&labelColor=2B3245)](#compatibilidade)
@@ -286,7 +286,7 @@ Não. Lê apenas os arquivos de cotações e premissas que você indicar; grava 
 - Sem conversão de unidades (peças/caixas/kg); todas as cotações de um material devem usar a mesma unidade de medida.
 - As linhas de custo e os orçamentos devem vir de quem chama; nada é inferido ou adivinhado.
 - As cotações vivem apenas em memória; rode `rfq_ingest` de novo após reiniciar.
-- O CSV de saída usa aspas RFC 4180; sem saneamento de prefixo de fórmula do Excel. Não abra CSV de origem desconhecida direto no Excel.
+- O CSV exportado aplica aspas RFC 4180 e neutraliza prefixos de fórmula do Excel com um `'` inicial (números simples permanecem numéricos).
 - Apenas arquivos locais; sem rede, sem chamada ao modelo, sem upload.
 - Apenas amostras públicas/sintéticas; alpha/partial, not counted, não GA.
 
@@ -294,7 +294,7 @@ Não. Lê apenas os arquivos de cotações e premissas que você indicar; grava 
 
 | Superfície | Estado |
 |---|---|
-| Harness | `dsh >=0.2.1-rc.3 <0.4.0` |
+| Harness | `dsh >=0.2.1-rc.3 <0.4.0 \|\| >=0.2.3-0 <0.3.0-0` |
 | Node | `>=24.9.0 <25` |
 | Plataformas | Todas; apenas arquivos locais |
 | Dados | Sem rede, sem chamada ao modelo, sem upload |

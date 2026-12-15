@@ -398,6 +398,7 @@ export function compareQuotes(quotes: readonly Quote[], options: CompareOptions 
       .get(material)!
       .map((quote) => {
         const unitPriceCny = toCnyCents(quote.unit_price_cents, quote.currency, fx.rates)
+        const totalCents = quote.qty * quote.unit_price_cents
         return {
           quote_id: quote.quote_id,
           supplier: quote.supplier,
@@ -405,8 +406,8 @@ export function compareQuotes(quotes: readonly Quote[], options: CompareOptions 
           unit_price_cents: quote.unit_price_cents,
           currency: quote.currency,
           unit_price_cny_cents: unitPriceCny,
-          total_cents: quote.qty * quote.unit_price_cents,
-          total_cny_cents: quote.qty * unitPriceCny,
+          total_cents: totalCents,
+          total_cny_cents: toCnyCents(totalCents, quote.currency, fx.rates),
           lead_time_days: quote.lead_time_days,
           valid_until: quote.valid_until,
           note: quote.note,

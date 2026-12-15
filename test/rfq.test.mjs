@@ -142,6 +142,16 @@ test('placeholder FX converts USD and EUR to CNY with rounded integer cents', ()
   assert.equal(result.materials[0].second_lowest.unit_price_cny_cents, 78000)
 })
 
+test('total CNY converts the whole total rather than a rounded unit price', () => {
+  const result = compareQuotes([view('Q001', 'DEMO-A', 1, { currency: 'USD', qty: 100 })], {
+    as_of: '2026-11-02',
+  })
+  const quote = result.materials[0].lowest
+  assert.equal(quote.unit_price_cny_cents, 7)
+  assert.equal(quote.total_cents, 100)
+  assert.equal(quote.total_cny_cents, 720)
+})
+
 test('compare flags below-cost, over-budget and expired quotes', () => {
   const result = compareQuotes(
     [
