@@ -25,6 +25,7 @@
     "NOTICE",
     "THIRD-PARTY-NOTICES",
     "samples",
+    "docs/*.md",
     "docs/assets",
     "screenshots.json",
     "locale/*.json",
