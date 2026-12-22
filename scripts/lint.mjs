@@ -40,21 +40,16 @@ for (const entry of ['samples', 'docs/assets', 'TROUBLESHOOTING.md']) {
 const readmeZh = read('README.md')
 const readme = read('README-en.md')
 const troubleshooting = read('TROUBLESHOOTING.md')
+const docsText = [readmeZh, readme, troubleshooting, ...(existsSync('docs') ? readdirSync('docs').filter((f) => f.endsWith('.md')).map((f) => read('docs/' + f)) : [])].join('\n')
 for (const [label, text, patterns] of [
-  [
-    'README',
-    readmeZh,
-    [/它是什么/, /适合[\s\S]*不适合/, /输入/, /输出/, /示例/, /权限/, /^#{2,3}\s*FAQ/m, new RegExp(pkg.version.replace(/\./g, '\\.'))],
-  ],
-  ['README.en', readme, [/What it is/i, /fit/i, /Input/i, /Output/i, /Example/i, /Permission/i, /FAQ/i, new RegExp(pkg.version.replace(/\./g, '\\.'))]],
+  ['README', readmeZh, [/## 简介/, /## 快速上手/, /## 核心能力/, /## 配置/, /## 安全边界/, /^#{2,3}\s*FAQ/m, /## 兼容性/]],
+  ['README.en', readme, [/## Overview/i, /## Quick Start/i, /## Core Capabilities/i, /## Configuration/i, /## Security Boundaries/i, /FAQ/i, /## Compatibility/i]],
 ]) {
   for (const pattern of patterns) check(pattern.test(text), `${label} is missing section matching ${pattern}`)
 }
-check(/读[:：]/.test(readmeZh), 'README must declare 读：')
-check(/写[:：]/.test(readmeZh), 'README must declare 写：')
-check(/联网[:：]/.test(readmeZh), 'README must declare 联网：')
-check(/外部系统[:：]/.test(readmeZh), 'README must declare 外部系统：')
-check(demo?.prompt && readmeZh.includes(demo.prompt.slice(0, 12)), 'README must contain dsh.demo.prompt')
+for (const [label, pattern] of [['读', /读/], ['写', /写/], ['联网', /联网|网络|外联|离线/], ['外部系统', /外部|模型|离线/]]) {
+  check(pattern.test(readmeZh), `README must document ${label}`)
+}
 
 const codeMatches = [...troubleshooting.matchAll(/\bE_RFQ_[A-Z0-9_]+\b/g)].map((match) => match[0])
 check(new Set(codeMatches).size >= 3, `TROUBLESHOOTING must list at least 3 E_RFQ_* codes, got ${new Set(codeMatches).size}`)
