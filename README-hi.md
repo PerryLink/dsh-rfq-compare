@@ -5,7 +5,7 @@
 [中文](README.md) | [English](README-en.md) | [Español](README-es.md) | [Português](README-pt.md) | हिन्दी
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · शून्य रनटाइम निर्भरताएँ, पूर्णांक-सेंट गणना, कोई नेटवर्क कॉल नहीं
+DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · शून्य रनटाइम निर्भरताएँ, पूर्णांक-सेंट गणना, कोई नेटवर्क कॉल नहीं
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -83,7 +83,7 @@ CSV या JSON कोटेशन को `rfq_ingest` द्वारा सत
 
 | आयाम | आवश्यकता |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | रनटाइम निर्भरताएँ | कोई नहीं (शून्य रनटाइम निर्भरताएँ) |
 | प्लेटफ़ॉर्म | DSH चलाने वाला कोई भी परिवेश (शुद्ध ESM) |
