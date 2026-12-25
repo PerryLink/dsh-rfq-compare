@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · 零运行时依赖、整数分金额比价、无网络请求
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · 零运行时依赖、整数分金额比价、无网络请求
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -83,7 +83,7 @@ CSV 或 JSON 报价经 `rfq_ingest` 校验并写入进程内内存表（同供�
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 运行时依赖 | 无（零运行时依赖） |
 | 平台 | 所有支持 DSH 的桌面与服务器环境（纯 ESM） |

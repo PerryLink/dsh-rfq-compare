@@ -5,7 +5,7 @@
 [中文](README.md) | [English](README-en.md) | [Español](README-es.md) | Português | [हिन्दी](README-hi.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.3.0-rc.4 <0.4.0-0` · Node `>=24.9.0 <25` · Zero dependências de execução, matemática em centavos inteiros, sem chamadas de rede
+DeepSeek Harness `>=0.3.0-rc.4 <0.5.0-0` · Node `>=24.9.0 <25` · Zero dependências de execução, matemática em centavos inteiros, sem chamadas de rede
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -83,7 +83,7 @@ Nenhuma chave de configuração Schemastery é necessária. Passe `as_of`, `cost
 
 | Dimensão | Requisito |
 |---|---|
-| DeepSeek Harness | `>=0.3.0-rc.4 <0.4.0-0` |
+| DeepSeek Harness | `>=0.3.0-rc.4 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | Dependências de execução | Nenhuma (zero dependências de execução) |
 | Plataforma | Qualquer ambiente executando DSH (ESM puro) |
