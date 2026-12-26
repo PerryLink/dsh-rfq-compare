@@ -42,6 +42,8 @@ node samples/quickstart/run.mjs --check
 
 Uninstall with `dsh plugin --profile web remove dsh-rfq-compare`.
 
+**First-run chat prompt:** *"Compare the bundled multi-supplier RFQ quotes with `rfq_compare` in CNY-equivalent unit price and show the lowest bid, spread, and lead times."*
+
 ## Core Capabilities
 
 - **Per-Material Bid Ranking**: `rfq_compare` sorts quotes by CNY-equivalent unit price (shortest lead time breaks ties) and reports lowest, second-lowest, spread (cents and basis points), lead-time bounds, supplier count, and `rank`.

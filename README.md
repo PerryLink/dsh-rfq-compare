@@ -42,6 +42,8 @@ node samples/quickstart/run.mjs --check
 
 卸载命令：`dsh plugin --profile web remove dsh-rfq-compare`。
 
+**首跑对话示例**：*「用 `rfq_compare` 对随包多供应商报价样例按折算 CNY 单价排序，列出最低价、次低价、价差与最短交期。」*
+
 ## 核心能力
 
 - **按物料多维比价**：`rfq_compare` 按折算后 CNY 单价升序排序（同价交期短优先），输出最低价、次低价、价差（分与基点）、交期区间、供应商数与 `rank`。
