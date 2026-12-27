@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 零运行时依赖、整数分金额比价、无网络请求
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 零运行时依赖、整数分金额比价、无网络请求
 <!-- /automd:compat -->
 
 <!-- automd:npm-downloads -->
@@ -13,6 +13,11 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 零运行�
 <!-- /automd:npm-downloads -->
 
 ![dsh-rfq-compare 工具结果卡片截图](docs/assets/dsh-rfq-compare-tool-card-2026-12-13.png)
+
+
+### 装完后第一句试试
+
+> 把这三家供应商的报价按物料比一比，标出低于成本线、超预算和有效期已过的，再导出一张比价表。
 
 ## 简介
 
@@ -43,6 +48,11 @@ node samples/quickstart/run.mjs --check
 卸载命令：`dsh plugin --profile web remove dsh-rfq-compare`。
 
 **首跑对话示例**：*「用 `rfq_compare` 对随包多供应商报价样例按折算 CNY 单价排序，列出最低价、次低价、价差与最短交期。」*
+
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
 
 ## 核心能力
 
@@ -85,7 +95,7 @@ CSV 或 JSON 报价经 `rfq_ingest` 校验并写入进程内内存表（同供�
 
 | 维度 | 要求 |
 |---|---|
-| DeepSeek Harness | `>=0.4.0-alpha.1 <0.5.0-0` |
+| DeepSeek Harness | `>=0.4.0-rc.1 <0.5.0-0` |
 | Node.js | `>=24.9.0 <25` |
 | 运行时依赖 | 无（零运行时依赖） |
 | 平台 | 所有支持 DSH 的桌面与服务器环境（纯 ESM） |
