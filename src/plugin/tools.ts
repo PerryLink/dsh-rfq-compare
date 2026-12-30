@@ -225,7 +225,7 @@ export function createTools(deps: ToolDeps) {
   const ingest = defineTool({
     name: 'rfq_ingest',
     description:
-      'Import supplier quotes from a CSV body and/or a JSON array. One material may have several suppliers; re-importing the same supplier+material replaces it. Amounts are integer cents; currency is CNY/USD/EUR; quantity must be a positive integer.',
+      'Import supplier quotes from a CSV body and/or a JSON array. One material may have several suppliers; re-importing the same supplier+material replaces it. Amounts are integer cents; currency is…',
     parameters: {
       csv_text: {
         type: 'string',
@@ -276,7 +276,7 @@ export function createTools(deps: ToolDeps) {
   const compare = defineTool({
     name: 'rfq_compare',
     description:
-      'Compare all stored quotes per material: lowest and second-lowest normalized unit price, spread, lead time, and three anomaly classes (below cost line, over budget, quote expired). FX uses a documented placeholder and can be overridden.',
+      'Compare all stored quotes per material: lowest and second-lowest normalized unit price, spread, lead time, and three anomaly classes (below cost line, over budget, quote expired). FX uses a…',
     parameters: compareParameters,
     output: {
       schema: compareOutputSchema,
@@ -285,6 +285,7 @@ export function createTools(deps: ToolDeps) {
           `RFQ compare: ${value.summary.materials} material(s), ${value.summary.quotes} quote(s); anomalies below-cost ${value.summary.below_cost} / over-budget ${value.summary.over_budget} / expired ${value.summary.expired}`,
         ),
     },
+    isConcurrencySafe: () => true,
     async execute(args) {
       const quotes = listQuotes(table)
       return compareQuotes(quotes, {
